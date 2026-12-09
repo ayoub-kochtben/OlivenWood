@@ -1,37 +1,37 @@
 # Oliven Wood
 
-Site vitrine de créations en **bois d'olivier**, avec catalogue, commande via WhatsApp et chatbot IA.
+Showcase website for **olive-wood** creations, with a catalog, WhatsApp ordering and an AI chatbot.
 
-En ligne : <https://oliven-wood.vercel.app> · GitHub Pages : <https://ayoub-kochtben.github.io/OlivenWood/>
+Live: <https://oliven-wood.vercel.app> · GitHub Pages: <https://ayoub-kochtben.github.io/OlivenWood/>
 
-## Fonctionnalités
+## Features
 
-- Catalogue de produits par catégories, fiche produit détaillée
-- Commande sans panier : bouton « Commander via WhatsApp » avec message prérempli (nom + prix du produit)
-- Pages À propos / Contact (formulaire FormSubmit) et Localisation (carte + itinéraire)
-- Site multilingue (ngx-translate)
-- Chatbot IA optionnel (FastAPI + RAG) dans un widget flottant
-- 100 % statique : aucun backend requis pour le site
+- Product catalog by category, detailed product pages
+- Ordering without a cart: an "Order via WhatsApp" button with a pre-filled message (product name + price)
+- About / Contact pages (FormSubmit form) and Location (map + directions)
+- Multilingual site (ngx-translate)
+- Optional AI chatbot (FastAPI + RAG) in a floating widget
+- 100% static: no backend required for the site
 
 ## Stack
 
-- **Frontend** : Angular 17, TypeScript, SCSS, ngx-translate
-- **Service IA** : Python, FastAPI, pipeline RAG (recherche vectorielle + BM25)
-- **Déploiement** : GitHub Pages (GitHub Actions) et Vercel
+- **Frontend**: Angular 17, TypeScript, SCSS, ngx-translate
+- **AI service**: Python, FastAPI, RAG pipeline (vector search + BM25)
+- **Deployment**: GitHub Pages (GitHub Actions) and Vercel
 
 ## Structure
 
 ```
-.github/workflows/deploy.yml   Build et déploiement sur GitHub Pages
+.github/workflows/deploy.yml   Build and deployment to GitHub Pages
 vente-project/
-├── frontend-angular/          Application Angular
-│   └── src/app/core/data/site-data.ts   Produits et catégories
-└── ai-service/                Service IA du chatbot (FastAPI + RAG)
+├── frontend-angular/          Angular application
+│   └── src/app/core/data/site-data.ts   Products and categories
+└── ai-service/                Chatbot AI service (FastAPI + RAG)
 ```
 
-## Lancer en local
+## Run locally
 
-### Site
+### Website
 
 ```bash
 cd vente-project/frontend-angular
@@ -39,9 +39,9 @@ npm install
 npm start          # http://localhost:4200
 ```
 
-Build de production : `npm run build` → `dist/vente-frontend`.
+Production build: `npm run build` → `dist/vente-frontend`.
 
-### Chatbot IA (optionnel)
+### AI chatbot (optional)
 
 ```bash
 cd vente-project/ai-service
@@ -49,26 +49,26 @@ pip install -r requirements.txt
 uvicorn main:app --port 8000
 ```
 
-Routes : `GET /health`, `POST /chat` (`{"question": "..."}`).
-L'URL du service se règle dans `AI_SERVICE_URL` (`src/app/shared/components/ai-agent/ai-agent.component.ts`). Sans ce service, le site reste entièrement fonctionnel.
+Routes: `GET /health`, `POST /chat` (`{"question": "..."}`).
+The service URL is set in `AI_SERVICE_URL` (`src/app/shared/components/ai-agent/ai-agent.component.ts`). Without this service, the site remains fully functional.
 
-## Modifier le catalogue
+## Editing the catalog
 
-Les produits et catégories sont dans `vente-project/frontend-angular/src/app/core/data/site-data.ts`, les images dans `src/assets/images`.
+Products and categories are in `vente-project/frontend-angular/src/app/core/data/site-data.ts`, images in `src/assets/images`.
 
 ## Pages
 
 | Page | Route |
 | --- | --- |
-| Accueil | `/` |
-| Catégories | `/categories` |
-| Détail catégorie | `/categories/:id` |
-| Détail produit | `/produit/:id` |
-| À propos / Contact | `/a-propos` |
-| Localisation | `/localisation` |
+| Home | `/` |
+| Categories | `/categories` |
+| Category details | `/categories/:id` |
+| Product details | `/produit/:id` |
+| About / Contact | `/a-propos` |
+| Location | `/localisation` |
 
-## Déploiement
+## Deployment
 
-Chaque push sur `main` lance le workflow GitHub Actions qui construit le site Angular et le publie sur GitHub Pages.
+Every push to `main` triggers the GitHub Actions workflow, which builds the Angular site and publishes it to GitHub Pages.
 
-Plus de détails : [vente-project/README.md](vente-project/README.md).
+More details: [vente-project/README.md](vente-project/README.md).
