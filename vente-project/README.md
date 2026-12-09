@@ -1,53 +1,53 @@
-# Oliven Wood — Site vitrine 100% statique (Angular)
+# Oliven Wood — 100% static showcase website (Angular)
 
-Site de présentation de créations en bois d'olivier. Aucun backend requis : le catalogue est stocké en dur dans le frontend, le site se déploie sur n'importe quel hébergeur statique (Netlify, Vercel, GitHub Pages...).
+Showcase website for olive-wood creations. No backend required: the catalog is hard-coded in the frontend, and the site can be deployed on any static host (Netlify, Vercel, GitHub Pages...).
 
 ## 📁 Structure
 ```
 vente-project/
-├── frontend-angular/    → Application Angular statique
-└── ai-service/          → Service IA (FastAPI) du chatbot
+├── frontend-angular/    → Static Angular application
+└── ai-service/          → AI service (FastAPI) for the chatbot
 ```
 
-## 🚀 Lancer en local
+## 🚀 Run locally
 ```bash
 cd frontend-angular
 npm install
 npm start
 ```
-→ Application disponible sur **http://localhost:4200**
+→ App available at **http://localhost:4200**
 
-## 📦 Build de production
+## 📦 Production build
 ```bash
 npm run build
 ```
-→ Résultat dans `dist/vente-frontend` (fichiers statiques à déployer).
+→ Output in `dist/vente-frontend` (static files to deploy).
 
-## 🗂 Données du catalogue
-Les produits et catégories sont définis dans :
+## 🗂 Catalog data
+Products and categories are defined in:
 `src/app/core/data/site-data.ts`
 
-Pour ajouter/modifier un produit ou une catégorie, éditez simplement ce fichier (les images se trouvent dans `src/assets/images`).
+To add or edit a product or a category, simply edit this file (images are in `src/assets/images`).
 
 ## 📄 Pages
-| Page | Route | Contenu |
+| Page | Route | Content |
 |---|---|---|
-| Accueil | `/` | Bannière, créations, histoire (carrousel) |
-| Catégories | `/categories` | Liste des catégories |
-| Détail catégorie | `/categories/:id` | Produits de la catégorie |
-| Détail produit | `/produit/:id` | Fiche produit + commande via WhatsApp |
-| À propos / Contact | `/a-propos` | Présentation, carte, formulaire de contact (FormSubmit) |
-| Localisation | `/localisation` | Carte + itinéraire |
-| Chatbot IA | Widget flottant | Assistant conversationnel |
+| Home | `/` | Banner, creations, story (carousel) |
+| Categories | `/categories` | List of categories |
+| Category details | `/categories/:id` | Products in the category |
+| Product details | `/produit/:id` | Product page + order via WhatsApp |
+| About / Contact | `/a-propos` | Presentation, map, contact form (FormSubmit) |
+| Location | `/localisation` | Map + directions |
+| AI chatbot | Floating widget | Conversational assistant |
 
-## 🤖 Chatbot IA (optionnel)
-Le widget affiché en bas de page interroge le service `ai-service` (FastAPI + RAG). Pour le faire fonctionner :
+## 🤖 AI chatbot (optional)
+The widget at the bottom of the page queries the `ai-service` (FastAPI + RAG). To run it:
 ```bash
 cd ai-service
 pip install -r requirements.txt
 uvicorn main:app --port 8000
 ```
-L'URL du service est définie par la constante `AI_SERVICE_URL` dans `src/app/shared/components/ai-agent/ai-agent.component.ts` (à adapter en production). Sans ce service, le site reste entièrement fonctionnel.
+The service URL is set by the `AI_SERVICE_URL` constant in `src/app/shared/components/ai-agent/ai-agent.component.ts` (adjust it for production). Without this service, the site remains fully functional.
 
-## 🛒 Commande (sans panier)
-Le site est vitrine : sur chaque fiche produit, un bouton **« Commander via WhatsApp »** ouvre une conversation pré-remplie avec le nom et le prix du produit.
+## 🛒 Ordering (no cart)
+This is a showcase site: on each product page, an **"Order via WhatsApp"** button opens a pre-filled conversation with the product's name and price.
